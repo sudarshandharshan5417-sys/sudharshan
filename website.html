@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7d6">
+  <title>Sudharshan — Coming Soon</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fff7d6;
+      --surface: #ffffff;
+      --text: #282217;
+      --muted: #716b5d;
+      --accent: #bd2e25;
+      --accent-dark: #98231d;
+      --line: #eee4c6;
+      --shadow: 0 18px 55px #472c1818;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, #ffd92f 0%, #fff2a9 48%, #e2382d 100%);
+      background-attachment: fixed;
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --bg: #171923;
+      --surface: #222532;
+      --text: #f7f3e9;
+      --muted: #c1bbad;
+      --accent: #ff7668;
+      --accent-dark: #ff998f;
+      --line: #3a3b47;
+      --shadow: 0 18px 55px #0005;
+      background: linear-gradient(180deg, #574600 0%, #252235 48%, #551e24 100%);
+    }
+
+    .page { width: min(1100px, 100% - 36px); margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+    .brand { font-weight: 850; font-size: 21px; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .theme-button, .menu-button {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 13px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .hero {
+      text-align: center;
+      padding: clamp(55px, 10vw, 105px) 12px 65px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 13px;
+      border: 1px solid #ffffff90;
+      border-radius: 999px;
+      background: #ffffff85;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(48px, 10vw, 92px);
+      line-height: 1;
+      letter-spacing: -.07em;
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: clamp(17px, 3vw, 21px);
+    }
+
+    .launch-date { margin-top: 12px; color: var(--muted); font-size: 14px; }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0;
+    }
+
+    .count-box {
+      min-width: 88px;
+      padding: 14px 17px;
+      border: 1px solid #ffffffb5;
+      border-radius: 16px;
+      background: #ffffffb5;
+      box-shadow: var(--shadow);
+    }
+
+    .count-box strong { display: block; font-size: 30px; line-height: 1.15; }
+    .count-box span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+
+    .signup {
+      display: flex;
+      width: min(490px, 100%);
+      gap: 9px;
+      margin: 25px auto 0;
+    }
+
+    .signup input {
+      min-width: 0;
+      flex: 1;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .primary {
+      padding: 12px 17px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      font-weight: 750;
+    }
+
+    .primary:hover { background: var(--accent-dark); }
+    #signupMessage { min-height: 25px; color: var(--accent-dark); font-weight: 650; }
+
+    .section-title { margin: 10px 0 20px; text-align: center; font-size: 28px; letter-spacing: -.04em; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 55px; }
+    .feature {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .feature .emoji { font-size: 27px; }
+    .feature h3 { margin: 10px 0 5px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 20px 0 28px;
+      border-top: 1px solid #ffffff8c;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a { color: var(--accent-dark); }
+    @media (max-width: 700px) {
+      .features { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 460px) {
+      .page { width: min(100% - 24px, 1100px); }
+      .signup { flex-direction: column; }
+      .count-box { min-width: 72px; padding: 12px; }
+      .count-box strong { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">SUDHARSHAN<span>.</span></div>
+      <button class="theme-button" id="themeButton" type="button">🌙 Dark mode</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="badge">A new website is on the way</span>
+        <h1>Coming Soon</h1>
+        <p class="subtitle">
+          Something exciting is being made. The new Sudharshan website will launch soon.
+          Stay tuned!
+        </p>
+        <p class="launch-date">Planned launch: <strong id="launchLabel"></strong></p>
+
+        <div class="countdown" aria-label="Countdown to launch">
+          <div class="count-box"><strong id="days">00</strong><span>Days</span></div>
+          <div class="count-box"><strong id="hours">00</strong><span>Hours</span></div>
+          <div class="count-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div class="count-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+
+        <form class="signup" id="signupForm">
+          <input type="email" id="email" placeholder="Your email address" aria-label="Your email address" required>
+          <button class="primary" type="submit">Notify me</button>
+        </form>
+        <div id="signupMessage" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="featuresTitle">
+        <h2 class="section-title" id="featuresTitle">What’s coming</h2>
+        <div class="features">
+          <article class="feature">
+            <div class="emoji">👋</div>
+            <h3>About Sudharshan</h3>
+            <p>A page to share my story, interests, and things I’m working on.</p>
+          </article>
+          <article class="feature">
+            <div class="emoji">📸</div>
+            <h3>Photos & moments</h3>
+            <p>A collection of favorite memories and creative projects.</p>
+          </article>
+          <article class="feature">
+            <div class="emoji">🔗</div>
+            <h3>Find me online</h3>
+            <p>Social links and ways to keep in touch will be added at launch.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Sudharshan</span>
+      <span>Thanks for stopping by. See you soon!</span>
+    </footer>
+  </div>
+
+  <script>
+    // Change this date to set the launch countdown (year, month, day).
+    // Month numbers start at 0: 0 = January, 11 = December.
+    const launchDate = new Date(2027, 0, 1, 9, 0, 0);
+
+    document.getElementById("launchLabel").textContent =
+      launchDate.toLocaleDateString([], { year: "numeric", month: "long", day: "numeric" });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function updateCountdown() {
+      let remaining = Math.max(0, launchDate.getTime() - Date.now());
+      const day = Math.floor(remaining / 86400000);
+      remaining %= 86400000;
+      const hour = Math.floor(remaining / 3600000);
+      remaining %= 3600000;
+      const minute = Math.floor(remaining / 60000);
+      const second = Math.floor((remaining % 60000) / 1000);
+
+      document.getElementById("days").textContent = String(day).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hour).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minute).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(second).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const themeButton = document.getElementById("themeButton");
+    const savedTheme = localStorage.getItem("sudharshan-theme");
+    if (savedTheme === "dark") document.body.classList.add("dark");
+    themeButton.textContent = document.body.classList.contains("dark") ? "☀️ Light mode" : "🌙 Dark mode";
+
+    themeButton.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const dark = document.body.classList.contains("dark");
+      localStorage.setItem("sudharshan-theme", dark ? "dark" : "light");
+      themeButton.textContent = dark ? "☀️ Light mode" : "🌙 Dark mode";
+    });
+
+    document.getElementById("signupForm").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("signupMessage").textContent =
+        "Thanks! This demo form does not send or save your email.";
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
