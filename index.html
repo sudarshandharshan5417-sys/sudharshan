@@ -280,72 +280,134 @@
       document.getElementById("signupMessage").textContent =
         "Thanks! This demo form does not send or save your email.";
       event.target.reset();
-    });
-  </script>
-</body>
-</html
-  </script>
-<section class="sheru-card">
-  <svg class="sheru-image" viewBox="0 0 240 240"
-       role="img" aria-labelledby="sheru-title sheru-desc">
-    <title id="sheru-title">Sheru Bhai</title>
-    <desc id="sheru-desc">A friendly cartoon lion with a golden mane.</desc>
+    }
+                                                           <section class="card" id="karnataka" lang="kn">
+  <h2>ಕರ್ನಾಟಕದ ಬಗ್ಗೆ</h2>
 
-    <!-- Mane -->
-    <circle cx="120" cy="120" r="94" fill="#c84c24"/>
-    <circle cx="120" cy="120" r="78" fill="#f1a72c"/>
+  <p>
+    ಕರ್ನಾಟಕವು ಭಾರತದ ದಕ್ಷಿಣ ಭಾಗದಲ್ಲಿರುವ ಸುಂದರ ರಾಜ್ಯ.
+    ಇದರ ರಾಜಧಾನಿ ಬೆಂಗಳೂರು. ಕನ್ನಡವು ರಾಜ್ಯದ ಅಧಿಕೃತ ಭಾಷೆ.
+  </p>
 
-    <!-- Ears -->
-    <circle cx="67" cy="75" r="19" fill="#f4bb68"/>
-    <circle cx="173" cy="75" r="19" fill="#f4bb68"/>
+  <p>
+    ಮೈಸೂರು ಅರಮನೆ, ಹಂಪಿಯ ಐತಿಹಾಸಿಕ ಸ್ಮಾರಕಗಳು, ಪಶ್ಚಿಮ ಘಟ್ಟಗಳು
+    ಮತ್ತು ಜೋಗ ಜಲಪಾತ ಕರ್ನಾಟಕದ ಪ್ರಸಿದ್ಧ ಆಕರ್ಷಣೆಗಳು. ಕಲೆ, ಸಂಗೀತ,
+    ಆಹಾರ ಮತ್ತು ವೈವಿಧ್ಯಮಯ ಸಂಸ್ಕೃತಿಗೆ ಕರ್ನಾಟಕ ಹೆಸರುವಾಸಿಯಾಗಿದೆ.
+  </p>
 
-    <!-- Face -->
-    <ellipse cx="120" cy="123" rx="59" ry="65" fill="#ffdf9c"/>
-
-    <!-- Eyes -->
-    <circle cx="99" cy="111" r="5" fill="#39251c"/>
-    <circle cx="141" cy="111" r="5" fill="#39251c"/>
-
-    <!-- Muzzle and nose -->
-    <ellipse cx="120" cy="139" rx="28" ry="20" fill="#fff1d2"/>
-    <path d="M111 132 Q120 125 129 132 Q120 144 111 132" fill="#39251c"/>
-    <path d="M120 143 Q120 154 108 156 M120 143 Q120 154 132 156"
-          fill="none" stroke="#39251c" stroke-width="3" stroke-linecap="round"/>
-
-    <!-- Smile -->
-    <path d="M105 163 Q120 174 135 163"
-          fill="none" stroke="#39251c" stroke-width="3" stroke-linecap="round"/>
-  </svg>
-
-  <h2>Sheru Bhai</h2>
-  <p>Meet Sheru Bhai, the friendly face of this website!</p>
+  <p><strong>ಕರ್ನಾಟಕದ ನಾಡಗೀತೆ:</strong> ಜಯ ಭಾರತ ಜನನಿಯ ತನುಜಾತೆ</p>
 </section>
-
-<style>
-  .sheru-card {
-    max-width: 360px;
-    margin: 30px auto;
+      <section class="karnataka-tagline" lang="kn">
+  <h2>ಕರ್ನಾಟಕ</h2>
+  <p>ಒಂದು ರಾಜ್ಯ, ಹಲವು ಲೋಕಗಳು</p>
+</section>
+    <style>
+  .karnataka-tagline {
     padding: 24px;
     text-align: center;
-    background: #fff;
-    border-radius: 22px;
+    border-radius: 18px;
+    background: linear-gradient(to bottom, #ffd900 0 50%, #d9231d 50% 100%);
+  }
+
+  .karnataka-tagline h2 {
+    margin: 0 0 8px;
+  }
+
+  .karnataka-tagline p {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+</style>
+    <!-- Add inside <head> -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+
+<style>
+  #karnataka-map {
+    width: 100%;
+    height: 430px;
+    border-radius: 16px;
+    border: 3px solid #d9231d;
+    overflow: hidden;
+  }
+
+  .map-card {
+    max-width: 850px;
+    margin: 24px auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: white;
     box-shadow: 0 12px 35px #451b1b25;
   }
 
-  .sheru-image {
-    display: block;
-    width: min(220px, 100%);
-    height: auto;
-    margin: 0 auto;
+  .map-card h2,
+  .map-card p {
+    text-align: center;
   }
 
-  .sheru-card h2 {
-    margin: 12px 0 4px;
-    color: #a92820;
+  .map-pin {
+    width: 22px;
+    height: 22px;
+    border: 4px solid white;
+    border-radius: 50%;
+    background: #d9231d;
+    box-shadow: 0 0 0 0 #d9231d90;
+    animation: pulse 1.5s infinite;
   }
 
-  .sheru-card p {
-    margin: 0;
-    color: #716b5f;
+  @keyframes pulse {
+    70% { box-shadow: 0 0 0 16px #d9231d00; }
+    100% { box-shadow: 0 0 0 0 #d9231d00; }
   }
 </style>
+
+<!-- Place this section inside <body> -->
+<section class="map-card" lang="kn">
+  <h2>ಕರ್ನಾಟಕ ನಕ್ಷೆ</h2>
+  <p>ಕೋಲಾರ ಜಿಲ್ಲೆ · ಶ್ರೀನಿವಾಸಪುರ ತಾಲ್ಲೂಕು</p>
+
+  <div
+    id="karnataka-map"
+    role="application"
+    aria-label="ಕರ್ನಾಟಕ ಮತ್ತು ಶ್ರೀನಿವಾಸಪುರದ ಸಂವಾದಾತ್ಮಕ ನಕ್ಷೆ">
+  </div>
+
+  <p>📍 ಶ್ರೀನಿವಾಸಪುರ, ಕೋಲಾರ ಜಿಲ್ಲೆ</p>
+</section>
+
+<!-- Add before </body> -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // Srinivaspur town coordinates
+  const srinivaspur = [13.33778, 78.21222];
+
+  // Start with a Karnataka-wide view
+  const map = L.map("karnataka-map").setView([15.3, 75.7], 6);
+
+  // OpenStreetMap background and required attribution
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+
+  // Animated marker for Srinivaspur
+  const pulsingIcon = L.divIcon({
+    className: "",
+    html: '<div class="map-pin"></div>',
+    iconSize: [22, 22],
+    iconAnchor: [11, 11]
+  });
+
+  L.marker(srinivaspur, { icon: pulsingIcon })
+    .addTo(map)
+    .bindPopup("<strong>ಶ್ರೀನಿವಾಸಪುರ</strong><br>ಕೋಲಾರ ಜಿಲ್ಲೆ, ಕರ್ನಾಟಕ")
+    .openPopup();
+
+  // Zoom in to Srinivaspur after the map first appears
+  setTimeout(() => {
+    map.flyTo(srinivaspur, 11, { duration: 3 });
+  }, 1200);
+</script>
